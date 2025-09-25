@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Code Reviewer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="gradient-text animate-header"><i class="fas fa-code"></i> AI Code Reviewer</h1>
+        </header>
+
+        <main>
+            <div class="code-input-container">
+                <textarea id="codeInput" placeholder="Paste your code here...\nExample:\nfunction example() {\n    // Your code here\n}"></textarea>
+                <div class="language-selector">
+                    <select id="languageSelect">
+                        <option value="javascript">JavaScript</option>
+                        <option value="python">Python</option>
+                        <option value="java">Java</option>
+                        <option value="cpp">C++</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="button-row">
+                <button onclick="reviewCode()">
+                    <i class="fas fa-magnifying-glass"></i> Review Code
+                </button>
+            </div>
+
+            <section class="analytics-section">
+                <h2><i class="fas fa-chart-bar"></i> Analytics Dashboard</h2>
+                <div class="analytics-dashboard">
+                    <div class="analytics-summary">
+                        <div class="analytics-item">
+                            <span class="analytics-label">Issues Found:</span>
+                            <span id="issueCount" class="analytics-value">0</span>
+                        </div>
+                        <div class="analytics-item">
+                            <span class="analytics-label">Errors:</span>
+                            <span id="errorCount" class="analytics-value">0</span>
+                        </div>
+                        <div class="analytics-item">
+                            <span class="analytics-label">Warnings:</span>
+                            <span id="warningCount" class="analytics-value">0</span>
+                        </div>
+                        <div class="analytics-item">
+                            <span class="analytics-label">Suggestions:</span>
+                            <span id="suggestionCount" class="analytics-value">0</span>
+                        </div>
+                    </div>
+                    <div class="analytics-chart">
+                        <canvas id="analyticsChart" width="320" height="180"></canvas>
+                    </div>
+                </div>
+            </section>
+            <section class="review-section">
+                <h2><i class="fas fa-clipboard-check"></i> Review Results</h2>
+                <div id="result"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Powered by <span class="gradient-text">AI</span> •powered by shravani</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', initCodeEditor);
+    </script>
+</body>
+</html>
